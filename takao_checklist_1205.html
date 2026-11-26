@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>12/5 高尾山 プラン＆持ち物メモ</title>
+  <style>
+    /* =========================================================
+       1. デザインシステム（晩秋・高尾山の紅葉カラー）
+       外部CDN・外部フォント不使用でオフライン＆LINE内ブラウザ対応
+    ========================================================= */
+    :root {
+      --bg-page: #FAF5EE;
+      --bg-card: #FFFFFF;
+      --bg-warm: #FDF9F3;
+      --bg-subtle: #F2E9DD;
+      --bg-checked: #FCF9F5;
+
+      --text-main: #2A221E;
+      --text-sub: #665B53;
+      --text-muted: #9C9188;
+
+      --crimson: #A83224;       /* 深い朱色 */
+      --crimson-dark: #842419;
+      --crimson-soft: #FAEBE8;
+
+      --maple-orange: #D97724;  /* 楓オレンジ */
+      --maple-orange-soft: #FDF2E3;
+      --maple-orange-text: #7A4311;
+
+      --forest-green: #336E4A;
+      --forest-green-soft: #E8F4EC;
+
+      --border-light: #E9DEC9;
+      --border-strong: #D6C7B2;
+
+      --shadow-sm: 0 2px 10px rgba(42, 34, 30, 0.05);
+      --shadow-md: 0 10px 28px rgba(42, 34, 30, 0.12);
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-full: 9999px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 14px 14px calc(36px + env(safe-area-inset-bottom, 0px));
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* モバイルファースト中央コンテナ */
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =========================================================
+       2. ヘッダー（紅葉グラデーション＋進捗サマリー）
+    ========================================================= */
+    .hero-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFF7EC 62%, #FDEEE8 100%);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-maple-deco {
+      position: absolute;
+      top: -16px;
+      right: -14px;
+      width: 118px;
+      height: 118px;
+      color: var(--crimson);
+      opacity: 0.08;
+      transform: rotate(18deg);
+      pointer-events: none;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .hero-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--crimson);
+      background-color: var(--crimson-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    /* ヘッダー内のコンパクト進捗サマリー */
+    .header-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      position: relative;
+    }
+
+    .summary-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .summary-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .summary-value {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-value .percent-chip {
+      margin-left: 6px;
+      font-size: 0.74rem;
+      color: var(--crimson);
+      background-color: var(--crimson-soft);
+      padding: 1px 7px;
+      border-radius: var(--radius-full);
+    }
+
+    .summary-value .percent-chip.complete {
+      color: var(--forest-green);
+      background-color: var(--forest-green-soft);
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 7px;
+      background-color: #E7DCCB;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, var(--maple-orange) 0%, var(--crimson) 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+
+    .mini-fill.complete {
+      background: linear-gradient(90deg, #479161 0%, var(--forest-green) 100%);
+    }
+
+    /* =========================================================
+       3. 固定タブバー（左：当日プラン ／ 右：服装・持ち物）
+    ========================================================= */
+    .tabs-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 6px 0;
+      margin: -4px 0;
+      background-color: rgba(250, 245, 238, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .segmented-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      background-color: #EFE5D8;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(42, 34, 30, 0.05);
+    }
+
+    .main-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 10px 10px;
+      border: none;
+      border-radius: var(--radius-md);
+      background-color: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    }
+
+    .main-tab-btn:active {
+      transform: scale(0.98);
+    }
+
+    .main-tab-btn.active {
+      background-color: var(--crimson);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(168, 50, 36, 0.28);
+    }
+
+    .main-tab-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 800;
+      background-color: rgba(42, 34, 30, 0.09);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .main-tab-btn.active .tab-badge {
+      background-color: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    /* パネル表示切り替え */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+      animation: panelFade 0.22s ease;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       4. 共通カード＆セクション見出し
+    ========================================================= */
+    .section-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .section-heading svg {
+      width: 20px;
+      height: 20px;
+      color: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       5. タブ1：当日プラン（縦型タイムラインカード＋注記）
+    ========================================================= */
+    .timeline-list {
+      list-style: none;
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--maple-orange) 0%, var(--crimson) 55%, var(--forest-green) 100%);
+      border-radius: 2px;
+      opacity: 0.6;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-light);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--maple-orange);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1.5px var(--maple-orange);
+    }
+
+    .timeline-item.highlight::before {
+      background-color: var(--crimson);
+      box-shadow: 0 0 0 1.5px var(--crimson);
+    }
+
+    .timeline-time {
+      flex-shrink: 0;
+      min-width: 48px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--crimson-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-divider {
+      flex-shrink: 0;
+      color: var(--border-strong);
+      font-weight: 400;
+      user-select: none;
+    }
+
+    .timeline-content {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* 注記ボックス */
+    .plan-note-box {
+      margin-top: 15px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--maple-orange-soft);
+      border: 1px solid #F2D6B5;
+      border-left: 4px solid var(--maple-orange);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--maple-orange-text);
+      line-height: 1.55;
+    }
+
+    .plan-note-box svg {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      color: var(--maple-orange);
+      flex-shrink: 0;
+    }
+
+    /* 服装・持ち物タブへの誘導CTAボタン */
+    .goto-checklist-btn {
+      width: 100%;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--maple-orange) 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(168, 50, 36, 0.25);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .goto-checklist-btn:active {
+      transform: scale(0.98);
+      opacity: 0.92;
+    }
+
+    /* =========================================================
+       6. タブ2：服装・持ち物（天気バナー・詳細進捗・お祝い・リスト）
+    ========================================================= */
+    .advice-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--maple-orange-soft);
+      border: 1px solid #F2D6B5;
+      border-left: 4px solid var(--maple-orange);
+      margin-bottom: 14px;
+    }
+
+    .advice-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--maple-orange-text);
+      line-height: 1.5;
+    }
+
+    .advice-row svg {
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      color: var(--maple-orange);
+      flex-shrink: 0;
+    }
+
+    /* タブ内の進捗バーパネル */
+    .detail-progress-box {
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .detail-progress-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .detail-progress-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .detail-progress-stats {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-progress-count {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .detail-progress-percent {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--crimson);
+      background-color: var(--crimson-soft);
+      padding: 1px 8px;
+      border-radius: var(--radius-full);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .detail-progress-percent.complete {
+      background-color: var(--forest-green-soft);
+      color: var(--forest-green);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background-color: #E7DCCB;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, var(--maple-orange) 0%, var(--crimson) 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+    }
+
+    .progress-fill.complete {
+      background: linear-gradient(90deg, #479161 0%, var(--forest-green) 100%);
+    }
+
+    /* 100%達成お祝いバナー */
+    .celebration-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #FFF4E4 0%, #FAEBE8 100%);
+      border: 1px solid #EEC3B5;
+      color: var(--crimson-dark);
+      font-size: 0.86rem;
+      font-weight: 800;
+      align-items: center;
+      gap: 10px;
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .celebration-banner.visible {
+      display: flex;
+    }
+
+    .celebration-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--crimson);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* カテゴリフィルターピル */
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-card);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .filter-btn.active {
+      background-color: var(--text-main);
+      border-color: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .filter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 800;
+      background-color: var(--bg-subtle);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-btn.active .filter-badge {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .filter-badge.done {
+      background-color: var(--forest-green-soft);
+      color: var(--forest-green);
+    }
+
+    .filter-btn.active .filter-badge.done {
+      background-color: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+
+    /* カテゴリカード＆チェック行 */
+    .checklist-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .category-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .category-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background-color: var(--bg-warm);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .category-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .category-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-wear { background-color: var(--crimson); }
+    .dot-items { background-color: var(--maple-orange); }
+    .dot-extra { background-color: var(--forest-green); }
+
+    .category-ratio {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-list {
+      list-style: none;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 56px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #F2EAE0;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: background-color 0.24s ease;
+    }
+
+    .check-row:last-child {
+      border-bottom: none;
+    }
+
+    .check-row:active {
+      background-color: #F7EFE5;
+    }
+
+    .check-row.checked {
+      background-color: var(--bg-checked);
+    }
+
+    /* カスタムチェックボックス */
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .check-row.checked .check-box {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+      transform: scale(1.06);
+    }
+
+    .check-box svg {
+      width: 15px;
+      height: 15px;
+      stroke: #FFFFFF;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 0.25s ease 0.04s;
+    }
+
+    .check-row.checked .check-box svg {
+      stroke-dashoffset: 0;
+    }
+
+    /* テキスト＆取り消し線アニメーション */
+    .check-text-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .check-row.checked .check-text-wrap {
+      opacity: 0.5;
+    }
+
+    .check-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      word-break: break-word;
+      transition: color 0.25s ease;
+    }
+
+    .check-row.checked .check-label {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.6px;
+      text-decoration-color: var(--crimson);
+    }
+
+    .custom-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--maple-orange-text);
+      background-color: var(--maple-orange-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .delete-item-btn {
+      width: 38px;
+      height: 38px;
+      margin: -6px -6px -6px 0;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .delete-item-btn:hover,
+    .delete-item-btn:active {
+      background-color: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .delete-item-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* =========================================================
+       7. カスタム追加フォーム＆リセットボタン
+    ========================================================= */
+    .add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-select,
+    .form-input {
+      width: 100%;
+      min-height: 46px;
+      font-family: inherit;
+      font-size: 16px; /* iOS自動ズーム防止 */
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-select:focus,
+    .form-input:focus {
+      border-color: var(--crimson);
+      background-color: #FFFFFF;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-row .form-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .add-btn {
+      flex-shrink: 0;
+      min-height: 46px;
+      padding: 0 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      background-color: var(--crimson);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.18s ease, transform 0.1s ease;
+    }
+
+    .add-btn:active {
+      background-color: var(--crimson-dark);
+      transform: scale(0.97);
+    }
+
+    .reset-btn {
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .reset-btn:active {
+      background-color: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .reset-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* =========================================================
+       8. フッター・カスタム確認モーダル・トースト通知
+    ========================================================= */
+    .footer-caption {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.55;
+      padding: 2px 6px 0;
+    }
+
+    /* アプリ内専用確認モーダル（window.confirm不使用） */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: rgba(34, 27, 23, 0.56);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: overlayFade 0.18s ease;
+    }
+
+    @keyframes overlayFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 340px;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 22px 20px 18px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .modal-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .modal-btn-cancel {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .modal-btn-confirm {
+      background-color: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .modal-btn:active {
+      opacity: 0.85;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      background-color: rgba(42, 34, 30, 0.94);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- =====================================================
+         ヘッダー：アプリタイトル＆進捗サマリー
+    ====================================================== -->
+    <header class="hero-card">
+      <svg class="hero-maple-deco" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.2 7.2L19.5 5.5L17 10.6L22 12.2L17.4 15.2L18.8 19.6L13.5 17.8L12.8 22H11.2L10.5 17.8L5.2 19.6L6.6 15.2L2 12.2L7 10.6L4.5 5.5L9.8 7.2L12 2Z"/>
+      </svg>
+
+      <div class="hero-top-row">
+        <span class="hero-date-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.2 7.2L19.5 5.5L17 10.6L22 12.2L17.4 15.2L18.8 19.6L13.5 17.8L12.8 22H11.2L10.5 17.8L5.2 19.6L6.6 15.2L2 12.2L7 10.6L4.5 5.5L9.8 7.2L12 2Z"/>
+          </svg>
+          2026.12.5 (SAT) 紅葉ハイキング
+        </span>
+      </div>
+
+      <h1 class="hero-title">12/5 高尾山 プラン＆持ち物メモ</h1>
+
+      <!-- ヘッダー進捗サマリー -->
+      <div class="header-summary">
+        <div class="summary-text">
+          <div class="summary-top">
+            <span class="summary-label">持ち物・服装の準備</span>
+            <span class="summary-value">
+              <span id="headerProgressCount">0 / 12 完了</span>
+              <span class="percent-chip" id="headerProgressPercent">0%</span>
+            </span>
+          </div>
+          <div class="mini-track" aria-hidden="true">
+            <div class="mini-fill" id="headerProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================
+         固定タブバー（左：当日プラン[初期表示] ／ 右：服装・持ち物）
+    ====================================================== -->
+    <nav class="tabs-sticky" aria-label="表示タブ切り替え">
+      <div class="segmented-tabs" role="tablist">
+        <!-- 左（デフォルトアクティブ）：当日プラン -->
+        <button
+          type="button"
+          class="main-tab-btn active"
+          id="tabBtnPlan"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panelPlan"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>当日プラン</span>
+        </button>
+
+        <!-- 右：服装・持ち物 -->
+        <button
+          type="button"
+          class="main-tab-btn"
+          id="tabBtnChecklist"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panelChecklist"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>服装・持ち物</span>
+          <span class="tab-badge" id="tabRemainingBadge">12</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- =====================================================
+         タブ1：当日プラン（デフォルト表示）
+    ====================================================== -->
+    <section class="tab-panel active" id="panelPlan" role="tabpanel" aria-labelledby="tabBtnPlan">
+      <div class="section-card">
+        <h2 class="section-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>【12/5 高尾山プラン（10時頃着）】</span>
+        </h2>
+
+        <!-- 全8件の縦型タイムライン -->
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <span class="timeline-time">08:45</span>
+            <span class="timeline-divider" aria-hidden="true">｜</span>
+            <span class="timeline-content">新横浜駅 合流</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-time">10:00</span>
+            <span class="timeline-divider" aria-hidden="true">｜</span>
+            <span class="timeline-content">高尾山口駅 着</span>
+          </li>
+          <li class="timeline-item highlight">
+            <span class="timeline-time">10:15</span>
+            <span class="timeline-divider" aria-hidden="true">｜</span>
+            <span class="timeline-content">登山開始（1号路）</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-time">11:40</span>
+            <span class="timeline-divider" aria-hidden="true">｜</span>
+            <span class="timeline-content">薬王院（参拝・紅葉）</span>
+          </li>
+          <li class="timeline-item highlight">
+            <span class="timeline-time">12:30</span>
+            <span class="timeline-divider" aria-hidden="true">｜</span>
+            <span class="timeline-content">山頂 着・休憩（混雑時はもみじ台へ）</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-time">13:30</span>
+            <span class="timeline-divider" aria-hidden="true">｜</span>
+            <span class="timeline-content">下山開始（1号路 or 4号路）</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-time">15:15</span>
+            <span class="timeline-divider" aria-hidden="true">｜</span>
+            <span class="timeline-content">下山完了（日没16:30）</span>
+          </li>
+          <li class="timeline-item highlight">
+            <span class="timeline-time">15:30</span>
+            <span class="timeline-divider" aria-hidden="true">｜</span>
+            <span class="timeline-content">食事（仮）</span>
+          </li>
+        </ol>
+
+        <!-- 目立つ柔らかな注記ボックス -->
+        <div class="plan-note-box" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>※目安時間であり、疲れたら中腹からリフト（最終16:00）やケーブルカーに変更OK</span>
+        </div>
+      </div>
+
+      <!-- ワンタップで服装・持ち物タブへ移動 -->
+      <button type="button" class="goto-checklist-btn" id="gotoChecklistBtn">
+        <span>服装・持ち物をチェックする →</span>
+      </button>
+    </section>
+
+    <!-- =====================================================
+         タブ2：服装・持ち物
+    ====================================================== -->
+    <section class="tab-panel" id="panelChecklist" role="tabpanel" aria-labelledby="tabBtnChecklist">
+      <!-- 見出し・天気アドバイスバナー・進捗バー・100%お祝い -->
+      <div class="section-card">
+        <h2 class="section-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>【12/5 高尾山 服装・持ち物メモ】</span>
+        </h2>
+
+        <!-- 天気＆重ね着アドバイスバナー -->
+        <div class="advice-banner" aria-label="天気予報と服装のアドバイス">
+          <div class="advice-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span>※天気予報：晴れ〜曇り（麓15℃前後／山頂10℃前後）</span>
+          </div>
+          <div class="advice-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+            </svg>
+            <span>※登りは汗ばみ、山頂や夕方は冷えるので「脱ぎ着しやすい重ね着」がおすすめです！</span>
+          </div>
+        </div>
+
+        <!-- 詳細進捗バー＆100%お祝いバナー -->
+        <div class="detail-progress-box">
+          <div class="detail-progress-top">
+            <span class="detail-progress-title">準備チェック進捗</span>
+            <div class="detail-progress-stats">
+              <span class="detail-progress-count" id="detailProgressCount">0 / 12 完了</span>
+              <span class="detail-progress-percent" id="detailProgressPercent">0%</span>
+            </div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="detailProgressBar">
+            <div class="progress-fill" id="detailProgressFill"></div>
+          </div>
+
+          <div class="celebration-banner" id="celebrationBanner" aria-live="polite">
+            <span class="celebration-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>準備100%完了！12/5の高尾山・紅葉ハイキングを思い切り楽しみましょう！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- カテゴリ絞り込みバー -->
+      <div class="filter-scroll" id="categoryFilterBar" aria-label="カテゴリ絞り込み">
+        <!-- JSで描画 -->
+      </div>
+
+      <!-- 3カテゴリのチェックリスト本体 -->
+      <div class="checklist-groups" id="checklistGroups" aria-live="polite">
+        <!-- JSで描画 -->
+      </div>
+
+      <!-- 各自の持ち物を追加するフォーム -->
+      <div class="section-card" aria-label="自分の持ち物を追加">
+        <h2 class="section-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span>自分の項目を追加</span>
+        </h2>
+        <form class="add-form" id="addItemForm">
+          <select class="form-select" id="newItemCategory" aria-label="カテゴリを選択">
+            <option value="服装">■服装</option>
+            <option value="持ち物" selected>■持ち物</option>
+            <option value="あると便利">■あると便利</option>
+          </select>
+          <div class="input-row">
+            <input
+              type="text"
+              class="form-input"
+              id="newItemInput"
+              placeholder="例：モバイルバッテリー、手袋、常備薬"
+              maxlength="60"
+              autocomplete="off"
+              aria-label="追加する項目名"
+            >
+            <button type="submit" class="add-btn">追加</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 一括リセットボタン（専用モーダルで確認） -->
+      <button type="button" class="reset-btn" id="openResetModalBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>チェックをすべてリセット</span>
+      </button>
+    </section>
+
+    <!-- フッター案内 -->
+    <footer class="footer-caption">
+      チェック状態と追加した項目は、お使いのスマホ内に自動保存されます。<br>
+      同じURLを共有しても、それぞれ独立してチェックできます。
+    </footer>
+  </div>
+
+  <!-- =====================================================
+       専用確認モーダルダイアログ（window.confirm不使用）
+  ====================================================== -->
+  <div class="modal-overlay" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="resetModalTitle">チェックをすべてリセットしますか？</h3>
+      <p class="modal-desc">すべてのチェックを外して未完了状態に戻します。（自分で追加した項目自体は消えずに残ります）</p>
+      <div class="modal-buttons">
+        <button type="button" class="modal-btn modal-btn-cancel" id="cancelResetBtn">キャンセル</button>
+        <button type="button" class="modal-btn modal-btn-confirm" id="confirmResetBtn">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. 保存キー＆初期データ（ご指定の3カテゴリ・12項目）
+      ========================================================= */
+      const STORAGE_KEY = 'takao_plan_checklist_20261205_v3';
+
+      const CATEGORIES = [
+        { id: 'すべて', title: 'すべて', dotClass: '' },
+        { id: '服装', title: '■服装', dotClass: 'dot-wear' },
+        { id: '持ち物', title: '■持ち物', dotClass: 'dot-items' },
+        { id: 'あると便利', title: '■あると便利', dotClass: 'dot-extra' }
+      ];
+
+      const DEFAULT_ITEMS = [
+        // ■服装（5項目）
+        { id: 'wear_1', category: '服装', label: '速乾性のある長袖インナー（ヒートテック等）', checked: false, custom: false },
+        { id: 'wear_2', category: '服装', label: '風を通しにくい上着（パーカー等）', checked: false, custom: false },
+        { id: 'wear_3', category: '服装', label: '休憩用の折りたたみライトダウン', checked: false, custom: false },
+        { id: 'wear_4', category: '服装', label: '動きやすい長ズボン＋厚手の靴下', checked: false, custom: false },
+        { id: 'wear_5', category: '服装', label: '滑りにくいスニーカー（またはトレッキングシューズ）', checked: false, custom: false },
+
+        // ■持ち物（5項目）
+        { id: 'item_1', category: '持ち物', label: '両手が空くリュック（脱いだ上着が入るサイズ）', checked: false, custom: false },
+        { id: 'item_2', category: '持ち物', label: '飲み物（500ml〜1L）', checked: false, custom: false },
+        { id: 'item_3', category: '持ち物', label: '軽食・お菓子（チョコやナッツ等）', checked: false, custom: false },
+        { id: 'item_4', category: '持ち物', label: '現金（お賽銭・茶屋・自販機用）＋交通系IC', checked: false, custom: false },
+        { id: 'item_5', category: '持ち物', label: 'タオル、ウェットティッシュ', checked: false, custom: false },
+
+        // ■あると便利（2項目）
+        { id: 'extra_1', category: 'あると便利', label: '折りたたみ傘（直前の予報次第で）', checked: false, custom: false },
+        { id: 'extra_2', category: 'あると便利', label: '小型レジャーシート', checked: false, custom: false }
+      ];
+
+      /* =========================================================
+         2. 状態管理 & localStorage 安全読み書き
+      ========================================================= */
+      let items = [];
+      let activeMainTab = 'plan'; // デフォルト初期表示は「当日プラン」タブ
+      let activeCategoryFilter = 'すべて';
+      let toastTimer = null;
+
+      /**
+       * 初期項目のディープコピーを生成する
+       */
+      function cloneDefaultItems() {
+        return DEFAULT_ITEMS.map(function (entry) {
+          return {
+            id: entry.id,
+            category: entry.category,
+            label: entry.label,
+            checked: Boolean(entry.checked),
+            custom: Boolean(entry.custom)
+          };
+        });
+      }
+
+      /**
+       * localStorageから安全にリストを読み込む
+       */
+      function loadItems() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return cloneDefaultItems();
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            return cloneDefaultItems();
+          }
+          const validCategories = ['服装', '持ち物', 'あると便利'];
+          const cleaned = parsed.filter(function (entry) {
+            return (
+              entry &&
+              typeof entry.id === 'string' &&
+              typeof entry.label === 'string' &&
+              validCategories.indexOf(entry.category) !== -1
+            );
+          }).map(function (entry) {
+            return {
+              id: entry.id,
+              category: entry.category,
+              label: entry.label,
+              checked: Boolean(entry.checked),
+              custom: Boolean(entry.custom)
+            };
+          });
+          return cleaned.length > 0 ? cleaned : cloneDefaultItems();
+        } catch (err) {
+          return cloneDefaultItems();
+        }
+      }
+
+      /**
+       * localStorageへ安全に保存する
+       */
+      function saveItems() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (err) {
+          // プライベートブラウズ等で保存できない場合も画面操作を継続
+        }
+      }
+
+      /* =========================================================
+         3. DOM参照
+      ========================================================= */
+      const headerProgressCountEl = document.getElementById('headerProgressCount');
+      const headerProgressPercentEl = document.getElementById('headerProgressPercent');
+      const headerProgressFillEl = document.getElementById('headerProgressFill');
+
+      const detailProgressCountEl = document.getElementById('detailProgressCount');
+      const detailProgressPercentEl = document.getElementById('detailProgressPercent');
+      const detailProgressBarEl = document.getElementById('detailProgressBar');
+      const detailProgressFillEl = document.getElementById('detailProgressFill');
+      const celebrationBannerEl = document.getElementById('celebrationBanner');
+
+      const tabBtnPlan = document.getElementById('tabBtnPlan');
+      const tabBtnChecklist = document.getElementById('tabBtnChecklist');
+      const tabRemainingBadge = document.getElementById('tabRemainingBadge');
+      const panelPlan = document.getElementById('panelPlan');
+      const panelChecklist = document.getElementById('panelChecklist');
+      const gotoChecklistBtn = document.getElementById('gotoChecklistBtn');
+
+      const categoryFilterBarEl = document.getElementById('categoryFilterBar');
+      const checklistGroupsEl = document.getElementById('checklistGroups');
+
+      const addItemForm = document.getElementById('addItemForm');
+      const newItemCategoryEl = document.getElementById('newItemCategory');
+      const newItemInputEl = document.getElementById('newItemInput');
+
+      const openResetModalBtn = document.getElementById('openResetModalBtn');
+      const resetModalEl = document.getElementById('resetModal');
+      const cancelResetBtn = document.getElementById('cancelResetBtn');
+      const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+      const toastEl = document.getElementById('toast');
+
+      /* =========================================================
+         4. ヘルパー関数
+      ========================================================= */
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2100);
+      }
+
+      function getCheckIconSvg() {
+        return '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      }
+
+      function getTrashIconSvg() {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
+      }
+
+      /* =========================================================
+         5. 描画処理（タブ・進捗・フィルター・チェックリスト）
+      ========================================================= */
+      function switchMainTab(target) {
+        activeMainTab = target;
+        const isPlan = target === 'plan';
+
+        tabBtnPlan.classList.toggle('active', isPlan);
+        tabBtnPlan.setAttribute('aria-selected', isPlan ? 'true' : 'false');
+
+        tabBtnChecklist.classList.toggle('active', !isPlan);
+        tabBtnChecklist.setAttribute('aria-selected', !isPlan ? 'true' : 'false');
+
+        panelPlan.classList.toggle('active', isPlan);
+        panelChecklist.classList.toggle('active', !isPlan);
+      }
+
+      function renderProgress() {
+        const total = items.length;
+        const done = items.filter(function (i) { return i.checked; }).length;
+        const remaining = total - done;
+        const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+        const isComplete = total > 0 && done === total;
+
+        // ヘッダー進捗サマリー更新
+        headerProgressCountEl.textContent = done + ' / ' + total + ' 完了';
+        headerProgressPercentEl.textContent = percent + '%';
+        headerProgressPercentEl.classList.toggle('complete', isComplete);
+        headerProgressFillEl.style.width = percent + '%';
+        headerProgressFillEl.classList.toggle('complete', isComplete);
+
+        // 持ち物タブ内の詳細進捗バー＆お祝いバナー更新
+        detailProgressCountEl.textContent = done + ' / ' + total + ' 完了';
+        detailProgressPercentEl.textContent = percent + '%';
+        detailProgressPercentEl.classList.toggle('complete', isComplete);
+        detailProgressBarEl.setAttribute('aria-valuenow', String(percent));
+        detailProgressFillEl.style.width = percent + '%';
+        detailProgressFillEl.classList.toggle('complete', isComplete);
+        celebrationBannerEl.classList.toggle('visible', isComplete);
+
+        // タブ上の残数バッジ更新
+        tabRemainingBadge.textContent = isComplete ? '✓' : String(remaining);
+        tabRemainingBadge.setAttribute('aria-label', isComplete ? 'すべて完了' : '残り' + remaining + '件');
+      }
+
+      function renderCategoryFilters() {
+        categoryFilterBarEl.innerHTML = '';
+
+        CATEGORIES.forEach(function (cat) {
+          const catItems = cat.id === 'すべて'
+            ? items
+            : items.filter(function (i) { return i.category === cat.id; });
+          const remaining = catItems.filter(function (i) { return !i.checked; }).length;
+          const allDone = catItems.length > 0 && remaining === 0;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-btn' + (activeCategoryFilter === cat.id ? ' active' : '');
+          btn.setAttribute('aria-pressed', activeCategoryFilter === cat.id ? 'true' : 'false');
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = cat.id;
+
+          const badgeSpan = document.createElement('span');
+          badgeSpan.className = 'filter-badge' + (allDone ? ' done' : '');
+          badgeSpan.textContent = allDone ? '✓' : String(remaining);
+
+          btn.appendChild(labelSpan);
+          btn.appendChild(badgeSpan);
+
+          btn.addEventListener('click', function () {
+            activeCategoryFilter = cat.id;
+            if (cat.id !== 'すべて') {
+              newItemCategoryEl.value = cat.id;
+            }
+            renderCategoryFilters();
+            renderChecklist();
+          });
+
+          categoryFilterBarEl.appendChild(btn);
+        });
+      }
+
+      function buildCheckRow(item) {
+        const li = document.createElement('li');
+        li.className = 'check-row' + (item.checked ? ' checked' : '');
+        li.setAttribute('role', 'checkbox');
+        li.setAttribute('aria-checked', item.checked ? 'true' : 'false');
+        li.setAttribute('tabindex', '0');
+
+        const box = document.createElement('div');
+        box.className = 'check-box';
+        box.innerHTML = getCheckIconSvg();
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'check-text-wrap';
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'check-label';
+        labelSpan.textContent = item.label;
+        textWrap.appendChild(labelSpan);
+
+        if (item.custom) {
+          const tag = document.createElement('span');
+          tag.className = 'custom-tag';
+          tag.textContent = '追加';
+          textWrap.appendChild(tag);
+        }
+
+        li.appendChild(box);
+        li.appendChild(textWrap);
+
+        // カスタム追加項目には削除ボタンを表示
+        if (item.custom) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'delete-item-btn';
+          delBtn.setAttribute('aria-label', item.label + 'を削除');
+          delBtn.innerHTML = getTrashIconSvg();
+
+          delBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            deleteCustomItem(item.id, item.label);
+          });
+
+          li.appendChild(delBtn);
+        }
+
+        function handleToggle() {
+          toggleItem(item.id);
+        }
+
+        li.addEventListener('click', handleToggle);
+        li.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleToggle();
+          }
+        });
+
+        return li;
+      }
+
+      function renderChecklist() {
+        checklistGroupsEl.innerHTML = '';
+
+        const displayCategories = activeCategoryFilter === 'すべて'
+          ? CATEGORIES.slice(1)
+          : CATEGORIES.filter(function (c) { return c.id === activeCategoryFilter; });
+
+        displayCategories.forEach(function (cat) {
+          const catItems = items.filter(function (i) { return i.category === cat.id; });
+          const doneCount = catItems.filter(function (i) { return i.checked; }).length;
+
+          const card = document.createElement('div');
+          card.className = 'category-card';
+
+          const head = document.createElement('div');
+          head.className = 'category-head';
+
+          const titleWrap = document.createElement('div');
+          titleWrap.className = 'category-title-wrap';
+
+          const dot = document.createElement('span');
+          dot.className = 'category-dot ' + cat.dotClass;
+
+          const titleText = document.createElement('span');
+          titleText.textContent = cat.title;
+
+          titleWrap.appendChild(dot);
+          titleWrap.appendChild(titleText);
+
+          const ratio = document.createElement('span');
+          ratio.className = 'category-ratio';
+          ratio.textContent = doneCount + ' / ' + catItems.length;
+
+          head.appendChild(titleWrap);
+          head.appendChild(ratio);
+          card.appendChild(head);
+
+          const ul = document.createElement('ul');
+          ul.className = 'item-list';
+          catItems.forEach(function (item) {
+            ul.appendChild(buildCheckRow(item));
+          });
+          card.appendChild(ul);
+
+          checklistGroupsEl.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        renderProgress();
+        renderCategoryFilters();
+        renderChecklist();
+      }
+
+      /* =========================================================
+         6. ユーザーアクション（チェック・追加・削除・リセット）
+      ========================================================= */
+      function toggleItem(id) {
+        const target = items.find(function (i) { return i.id === id; });
+        if (!target) return;
+
+        const wasComplete = items.length > 0 && items.every(function (i) { return i.checked; });
+        target.checked = !target.checked;
+        saveItems();
+        renderAll();
+
+        const isNowComplete = items.length > 0 && items.every(function (i) { return i.checked; });
+        if (!wasComplete && isNowComplete) {
+          showToast('すべての準備が完了しました！');
+        }
+      }
+
+      function addCustomItem(category, text) {
+        const trimmed = text.trim();
+        if (!trimmed) {
+          showToast('項目名を入力してください');
+          newItemInputEl.focus();
+          return;
+        }
+
+        const newEntry = {
+          id: 'custom_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          category: category,
+          label: trimmed,
+          checked: false,
+          custom: true
+        };
+
+        items.push(newEntry);
+        saveItems();
+
+        if (activeCategoryFilter !== 'すべて' && activeCategoryFilter !== category) {
+          activeCategoryFilter = category;
+        }
+
+        newItemInputEl.value = '';
+        renderAll();
+        showToast('「' + trimmed + '」を追加しました');
+      }
+
+      function deleteCustomItem(id, label) {
+        items = items.filter(function (i) { return i.id !== id; });
+        saveItems();
+        renderAll();
+        showToast('「' + label + '」を削除しました');
+      }
+
+      function openResetModal() {
+        const hasChecked = items.some(function (i) { return i.checked; });
+        if (!hasChecked) {
+          showToast('チェック済みの項目はありません');
+          return;
+        }
+        resetModalEl.classList.add('open');
+      }
+
+      function closeResetModal() {
+        resetModalEl.classList.remove('open');
+      }
+
+      function resetAllChecks() {
+        items.forEach(function (item) {
+          item.checked = false;
+        });
+        saveItems();
+        renderAll();
+        closeResetModal();
+        showToast('すべてのチェックをリセットしました');
+      }
+
+      /* =========================================================
+         7. イベント設定 & 初期化
+      ========================================================= */
+      tabBtnPlan.addEventListener('click', function () {
+        switchMainTab('plan');
+      });
+
+      tabBtnChecklist.addEventListener('click', function () {
+        switchMainTab('checklist');
+      });
+
+      gotoChecklistBtn.addEventListener('click', function () {
+        switchMainTab('checklist');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      addItemForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        addCustomItem(newItemCategoryEl.value, newItemInputEl.value);
+      });
+
+      openResetModalBtn.addEventListener('click', openResetModal);
+      cancelResetBtn.addEventListener('click', closeResetModal);
+      confirmResetBtn.addEventListener('click', resetAllChecks);
+
+      resetModalEl.addEventListener('click', function (e) {
+        if (e.target === resetModalEl) {
+          closeResetModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && resetModalEl.classList.contains('open')) {
+          closeResetModal();
+        }
+      });
+
+      // 初期化：データ読込・描画・当日プランをデフォルト表示
+      items = loadItems();
+      switchMainTab(activeMainTab);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
